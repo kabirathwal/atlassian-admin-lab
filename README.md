@@ -1,6 +1,6 @@
 # Atlassian Cloud Admin Lab
 
-**Jira · Jira Service Management · Assets · Confluence** | Built by Kabir Athwal · Atlassian Rovo Fundamentals (2026)
+**Jira · Jira Service Management · Assets · Confluence** | Built by Kabir Athwal · Atlassian Certified: ACA-900 Jira Essentials · Rovo Fundamentals (2026)
 
 I administered the Atlassian Cloud site of a fictional 40-person healthcare clinic, from a Scrum space and JQL reporting to custom workflows, role-based permissions, work-item security, an ITSM help desk with incident, problem and change, and an Assets CMDB. Every configuration change is logged with a reason, a rollback and a test, and checked against Jira's audit log.
 
