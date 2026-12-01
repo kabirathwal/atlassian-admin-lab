@@ -14,7 +14,7 @@ I administered the Atlassian Cloud site of a fictional 40-person healthcare clin
 | Saved JQL filters | 6, feeding 1 shared dashboard |
 | Custom workflows | 2 (Security Bug, Change), with conditions, a validator, post-functions and an approval step |
 | Space roles | 3 custom (Security Lead, Member, Viewer) in a least-privilege permission scheme |
-| Request types | 7 in 3 portal groups, with priority-based SLAs on two calendars |
+| Request types | 7 custom, in 3 portal groups (the template's default General group is left as is), with priority-based SLAs on two calendars |
 | Assets objects | 4 across 2 object types, linked by dependency references and to tickets |
 | Admin changes logged | 49, each with reason, rollback and test result |
 | Tests passed | 16 (see [How I verified it](#how-i-verified-it)) |
@@ -64,7 +64,7 @@ flowchart LR
 | # | Test | Expected | Result |
 |---|---|---|---|
 | 1 | Move a bug to Triage with no Severity | Validator blocks it | ✅ Blocked (SECOPS-13) |
-| 2 | Run a bug through the full workflow | Start work auto-assigns; Approve sets Resolution = Done | ✅ |
+| 2 | Run a bug through the full workflow | Start work auto-assigns; Approve sets Resolution = Done | ✅ (SECOPS-12) |
 | 3 | Test user as Member opens a bug in review | Sees Submit, no Approve | ✅ |
 | 4 | Permission helper: can the Viewer edit? | Denied: not in Administrators, Security Lead or Member | ✅ |
 | 5 | Test user searches `level = "Security team only"` | Level doesn't exist for them | ✅ Error: value does not exist |
