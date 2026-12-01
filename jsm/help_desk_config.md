@@ -8,7 +8,7 @@ Jira Service Management space for clinic staff. Created from the general service
 |---|---|---|
 | Report security issue | Suspicious email (phishing) | Triggers the phishing triage automation |
 | Report security issue | Lost or stolen device | |
-| Get help | VPN or remote access problem | Includes the optional Vendor field (added via admin request HELP-7) |
+| Get help | VPN or remote access problem | Includes the optional Vendor field (added via admin request HELP-7). Agents see an Affected asset field (Assets) |
 | Get help | Password reset / account locked | |
 | Request something | New hire / access request | |
 | Request something | New or replacement laptop | |
@@ -57,11 +57,27 @@ Verified in the automation audit log: 1 success (HELP-1: High, labeled, assigned
 |---|---|---|
 | HELP-1 to HELP-5 | Submitted by the portal customer account across the request types | Triaged through the queues and worked with public replies and internal notes; HELP-3 resolved by the change in HELP-9 |
 | HELP-7 | Atlassian admin request: add a Vendor field to VPN requests | Field created, added to the VPN form, logged in the admin change log |
-| HELP-8 | Problem: recurring VPN outages for remote staff | Linked to incidents HELP-2 and HELP-3; root cause: VPN gateway firmware bug |
-| HELP-9 | Normal change: upgrade firewall firmware | Approved by the test user, implemented, fixed the problem |
+| HELP-8 | Problem: recurring VPN outages for remote staff | Linked to incidents HELP-2 and HELP-3; root cause: VPN gateway firmware bug; Affected asset = VPN Gateway; closed after HELP-9 |
+| HELP-9 | Normal change: upgrade firewall firmware | Approved by the test user, implemented, fixed the problem; Affected asset = VPN Gateway |
+| HELP-11 | Test change: rotate VPN certificate (Nov 30) | Requester couldn't approve, even when assigned to themselves; the test user approved it |
+| HELP-12 | Test change: decline path (Nov 30) | The test user declined it; closed as Done with Resolution = Declined |
 
 ## Change workflow: KV HELP Change workflow
 
 `To Do → Request approval → Waiting for approval → Approved → In Progress → Implemented → Done`, plus `Declined → Done (Resolution = Declined)`.
 
-The trial's JSM approval workflow was read-only and the Add approval option wasn't available, so approval is enforced with a transition condition: only the work item's assignee can run **Approved**, and the change is assigned to the approver while it waits. In production this would be the JSM Approvers field or a CAB group.
+**Approval (updated Nov 30, 2026).** Waiting for approval has a JSM approval step:
+
+| Setting | Value |
+|---|---|
+| Approvers | 1 person from the **Approver groups** field |
+| Approver group | `kv-change-approvers` (the test user only; requesters are never members) |
+| If approved | Approved transition, to In Progress |
+| If declined | Declined transition, to Done with Resolution = Declined |
+| Excluded from approving | Reporter and Assignee |
+
+Jira adds a "Block transition until approval" rule to the outgoing transitions, so nobody can move the change on by hand while the approval is pending.
+
+The automation rule **KV HELP Change approvers** fills in the approver group: when a Change moves from To Do to Waiting for approval, it sets Approver groups = `kv-change-approvers`.
+
+**Why it changed.** My first version (Day 2) let only the work item's assignee run Approved, and the change was assigned to the approver while it waited. A review pointed out the gap: anyone who could assign the change could assign it to themselves and approve it, including the person who asked for it. The approval step closes that: the requester and the implementer can't approve, and assigning the change to yourself doesn't help. Tested with HELP-11 (approved) and HELP-12 (declined).
