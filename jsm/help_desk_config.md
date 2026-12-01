@@ -56,6 +56,7 @@ Verified in the automation audit log: 1 success (HELP-1: High, labeled, assigned
 | Key | What | Outcome |
 |---|---|---|
 | HELP-1 to HELP-5 | Submitted by the portal customer account across the request types | Triaged through the queues and worked with public replies and internal notes; HELP-3 resolved by the change in HELP-9 |
+| HELP-6 | Duplicate of an earlier portal request | Closed as a duplicate |
 | HELP-7 | Atlassian admin request: add a Vendor field to VPN requests | Field created, added to the VPN form, logged in the admin change log |
 | HELP-8 | Problem: recurring VPN outages for remote staff | Linked to incidents HELP-2 and HELP-3; root cause: VPN gateway firmware bug; Affected asset = VPN Gateway; closed after HELP-9 |
 | HELP-9 | Normal change: upgrade firewall firmware | Approved by the test user, implemented, fixed the problem; Affected asset = VPN Gateway |
