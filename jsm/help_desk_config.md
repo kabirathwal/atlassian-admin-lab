@@ -4,6 +4,8 @@ Jira Service Management space for clinic staff. Created from the general service
 
 ## Request types and portal groups
 
+The 7 request types I created, in 3 portal groups. The template's default General group (Submit a request or incident, Ask a question) is left as is.
+
 | Portal group | Request type | Notes |
 |---|---|---|
 | Report security issue | Suspicious email (phishing) | Triggers the phishing triage automation |
