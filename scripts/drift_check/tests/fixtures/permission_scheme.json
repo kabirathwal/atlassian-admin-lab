@@ -1,0 +1,1216 @@
+{
+  "name": "KV SECOPS Permission Scheme",
+  "permissions": [
+    {
+      "permission": "ADMINISTER_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "MODIFY_REPORTER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_ALL_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "MANAGE_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_ALL_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUE_LAYOUT",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "MANAGE_SPRINTS_PERMISSION",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "MANAGE_VERSIONS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "VIEW_AGGREGATED_DATA",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "VIEW_DEV_TOOLS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "ARCHIVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "MOVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "SET_ISSUE_SECURITY",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "UNARCHIVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10002"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "ADMINISTER_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "ARCHIVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_ALL_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_ALL_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_ALL_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUE_LAYOUT",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "EDIT_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "MANAGE_SPRINTS_PERMISSION",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "MANAGE_VERSIONS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "MANAGE_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "MODIFY_REPORTER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "MOVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "SET_ISSUE_SECURITY",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "UNARCHIVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "VIEW_AGGREGATED_DATA",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "VIEW_DEV_TOOLS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10003"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "VIEW_DEV_TOOLS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "SET_ISSUE_SECURITY",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "MOVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10004"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "MANAGE_SPRINTS_PERMISSION",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "VIEW_AGGREGATED_DATA",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "VIEW_DEV_TOOLS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "SET_ISSUE_SECURITY",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10012"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10013"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10013"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10013"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "MANAGE_SPRINTS_PERMISSION",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "VIEW_DEV_TOOLS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "SET_ISSUE_SECURITY",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10014"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "CREATE_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "CREATE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "WORK_ON_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "EDIT_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "CLOSE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "SCHEDULE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "ADD_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "VIEW_VOTERS_AND_WATCHERS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_COMMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "ASSIGN_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "BROWSE_PROJECTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "RESOLVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "VIEW_READONLY_WORKFLOW",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "MOVE_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "DELETE_OWN_ATTACHMENTS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "TRANSITION_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "ASSIGNABLE_USER",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "LINK_ISSUES",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "EDIT_OWN_WORKLOGS",
+      "holder": {
+        "type": "projectRole",
+        "parameter": "10015"
+      }
+    },
+    {
+      "permission": "VIEW_PROJECTS",
+      "holder": {
+        "type": "applicationRole",
+        "parameter": null
+      }
+    },
+    {
+      "permission": "VIEW_ISSUES",
+      "holder": {
+        "type": "applicationRole",
+        "parameter": null
+      }
+    }
+  ]
+}
