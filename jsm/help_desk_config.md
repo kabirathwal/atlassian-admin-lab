@@ -62,6 +62,7 @@ Verified in the automation audit log: 1 success (HELP-1: High, labeled, assigned
 | HELP-7 | Atlassian admin request: add a Vendor field to VPN requests | Field created, added to the VPN form, logged in the admin change log |
 | HELP-8 | Problem: recurring VPN outages for remote staff | Linked to incidents HELP-2 and HELP-3; root cause: VPN gateway firmware bug; Affected asset = VPN Gateway; closed after HELP-9 |
 | HELP-9 | Normal change: upgrade firewall firmware | Approved by the test user, implemented, fixed the problem; Affected asset = VPN Gateway |
+| HELP-10 | Deleted in October | n/a |
 | HELP-11 | Test change: rotate VPN certificate (Nov 30) | Requester couldn't approve, even when assigned to themselves; the test user approved it |
 | HELP-12 | Test change: decline path (Nov 30) | The test user declined it; closed as Done with Resolution = Declined |
 
