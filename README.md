@@ -4,7 +4,7 @@
 
 I administered the Atlassian Cloud site of a fictional 40-person healthcare clinic, from a Scrum space and JQL reporting to custom workflows, role-based permissions, work-item security, an ITSM help desk with incident, problem and change, and an Assets CMDB. Every configuration change is logged with a reason, a rollback and a test, and the October build was checked against Jira's audit log.
 
-> **Scenario:** Kestrel Valley Health Clinic is fictional. All people, tickets and data are made up. Built on an Atlassian Cloud Premium trial, October 2026. Fixes from a review were made Nov 30, 2026 (see [Fixes after review](#fixes-after-review)).
+> **Scenario:** Kestrel Valley Health Clinic is fictional. All people, tickets and data are made up. Built on an Atlassian Cloud Premium trial, October 2026. Fixes from a review were made Nov 30, 2026 (see [Fixes after review](#fixes-after-review)). A Python drift check was added Dec 1, 2026 (see [Drift check](#drift-check-python)).
 
 ## At a glance
 
@@ -18,6 +18,7 @@ I administered the Atlassian Cloud site of a fictional 40-person healthcare clin
 | Assets objects | 4 across 2 object types, linked by dependency references and to tickets |
 | Admin changes logged | 49, each with reason, rollback and test result |
 | Tests passed | 16 (see [How I verified it](#how-i-verified-it)) |
+| Automated checks | Python drift check: 41 checks of the live permission scheme and security level against the documented matrix, plus 5 unit tests |
 
 ## What's configured
 
@@ -25,7 +26,7 @@ I administered the Atlassian Cloud site of a fictional 40-person healthcare clin
 |---|---|---|
 | **Jira work management** | Company-managed Scrum space `SECOPS`: 24 items imported from CSV, 5 epics, components with default assignees, a sprint, 6 saved filters, the SecOps Overview dashboard | [Board](docs/screenshots/1-jira-work-management/01-sprint-board.png) · [Epics](docs/screenshots/1-jira-work-management/02-backlog-epics.png) · [Dashboard](docs/screenshots/1-jira-work-management/03-dashboard.png) · [Filters](docs/screenshots/1-jira-work-management/04-saved-filters.png) |
 | **Workflow and fields** | Required **Severity** field (Bug only, via its own field scheme). **KV SECOPS Security Bug workflow**: Triage validator requires Severity, Start work auto-assigns, Approve limited to the Security Lead role and sets Resolution. A space-wide automation clears Resolution when any SECOPS item is reopened | [Workflow](docs/screenshots/2-workflow-and-fields/05-security-bug-workflow.png) · [Validator blocking](docs/screenshots/2-workflow-and-fields/06-validator-blocks-triage.png) · [Reopen rule](docs/screenshots/2-workflow-and-fields/33-clear-resolution-on-reopen-rule.png) · [Reopen test](docs/screenshots/2-workflow-and-fields/34-secops-7-resolution-cleared-and-reset.png) |
-| **Access control** | **KV SECOPS Permission Scheme** with "Any logged in user" removed everywhere; roles Security Lead, Member, Viewer; security level **Security team only** hiding the chat-api secrets bug; tested with a second user | [Permission helper](docs/screenshots/3-access-control/07-permission-helper.png) · [Hidden level](docs/screenshots/3-access-control/08-test-user-cannot-see-level.png) · [Scheme](docs/screenshots/3-access-control/09-permission-scheme-roles.png) |
+| **Access control** | **KV SECOPS Permission Scheme** with "Any logged in user" removed from every permission shown in the scheme (2 hidden Atlassian-managed permissions still carry it, see [Drift check](#drift-check-python)); roles Security Lead, Member, Viewer; security level **Security team only** hiding the chat-api secrets bug; tested with a second user | [Permission helper](docs/screenshots/3-access-control/07-permission-helper.png) · [Hidden level](docs/screenshots/3-access-control/08-test-user-cannot-see-level.png) · [Scheme](docs/screenshots/3-access-control/09-permission-scheme-roles.png) · [Drift check](docs/screenshots/8-drift-check/36-drift-check-run.png) |
 | **ITSM help desk** | JSM space `HELP`: 7 request types (including an **Atlassian admin request** for config changes), SLAs on 24/7 and business-hours calendars, 2 queues, phishing-triage automation, 5 portal tickets worked | [SLA](docs/screenshots/4-service-desk/10-sla-time-to-resolution.png) · [Queue](docs/screenshots/4-service-desk/11-help-unassigned-queue.png) · [Reply vs note](docs/screenshots/4-service-desk/12-ticket-public-reply-internal-note.png) · [Automation](docs/screenshots/4-service-desk/13-automation-audit-log.png) · [Portal](docs/screenshots/4-service-desk/14-portal-home.png) · [Admin request](docs/screenshots/4-service-desk/18-admin-request-help-7.png) |
 | **Problem and change** | Problem HELP-8 linking two VPN incidents; normal change HELP-9 (risk, backout plan, window) through the **KV HELP Change workflow**. Changes need 1 approval from the **kv-change-approvers** group, and the requester and assignee can't approve their own change | [Workflow](docs/screenshots/5-problem-and-change/22-kv-help-change-workflow-approval-step.png) · [Approval step](docs/screenshots/5-problem-and-change/27-approval-step-excludes-reporter-assignee.png) · [Requester can't approve](docs/screenshots/5-problem-and-change/19-requester-cannot-approve-HELP-11.png) · [Assigned to self](docs/screenshots/5-problem-and-change/29-assigned-to-self-still-cannot-approve.png) · [Approved](docs/screenshots/5-problem-and-change/20-test-user-approved-HELP-11.png) · [Declined](docs/screenshots/5-problem-and-change/30-test-user-declined-HELP-12.png) · [Approver automation](docs/screenshots/5-problem-and-change/28-change-approvers-automation.png) · [Problem links](docs/screenshots/5-problem-and-change/21-problem-linked-incidents-change.png) |
 | **Assets (CMDB)** | Schema **KVIT** with Server and Application object types; a **Runs on** reference (Dependency) so each app points to the server it depends on. An **Affected asset** field links tickets to assets, so the VPN Gateway lists the problem and change raised against it | [VPN Gateway dependency](docs/screenshots/6-assets-cmdb/23-assets-vpn-gateway-dependency.png) · [Ticket with asset](docs/screenshots/6-assets-cmdb/31-help-3-affected-asset.png) · [VPN Gateway linked work](docs/screenshots/6-assets-cmdb/32-vpn-gateway-linked-work.png) |
@@ -97,14 +98,41 @@ Problems I hit and how I handled them (each is in the log):
 - **Reopened items kept their Resolution.** An automation now clears Resolution when an item leaves Done.
 - **The postmortem wasn't in the repo.** The postmortem and runbook are now in [docs/confluence/](docs/confluence/), exported from Confluence with personal details removed.
 
+## Drift check (Python)
+
+[`scripts/drift_check/check_config.py`](scripts/drift_check/check_config.py) reads the live configuration through the Jira Cloud REST API (read-only) and compares it with the permission matrix in [docs/admin-change-log.md](docs/admin-change-log.md). It parses the matrix straight from the markdown, so the docs are the source of truth. If Jira or the docs change and the other isn't updated to match, the check shows a difference.
+
+- **41 checks:** every matrix row against its Jira permission keys (mapped in [`permission_keys.json`](scripts/drift_check/permission_keys.json)), no unexpected permission open to "Any logged in user" or anyone, and the members of the **Security team only** level.
+- **Exit code:** 0 when everything matches and 1 on any difference, so it can run on a schedule or in CI.
+- **Tests:** 5 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials.
+
+[Drift check run](docs/screenshots/8-drift-check/36-drift-check-run.png)
+
+**Findings from the first run (Dec 1, 2026)**
+
+- **Open finding: Member can set issue security.** The live scheme grants Set Issue Security to Member, but the matrix and change log say only Administrators and Security Lead have it. A Member could set or change the security level on work items they can see. The site is now on the Free plan, where permission schemes are read-only, so this can't be fixed. The check stays red (1 difference, exit 1) instead of being marked as an exception. [Screenshot](docs/screenshots/8-drift-check/37-member-set-issue-security.png)
+- **Known exception: two hidden permissions.** The API shows View Projects and View Issues granted to Any logged in user. These are Atlassian-managed permissions (a planned replacement for Browse Projects) that don't appear in the scheme UI and can't be edited there. The check lists them as a known exception and fails if any other permission is opened up.
+
+**Run it**
+
+```
+cd scripts/drift_check
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env    # add your site URL, email, API token and scheme IDs
+python check_config.py  # exit 0 = matches the docs, 1 = drift
+pytest -q               # offline unit tests
+```
+
 ## Repo contents
 
 ```
 README.md
 docs/admin-change-log.md      every change: reason, rollback, test; permission matrix
 docs/confluence/              postmortem and VPN runbook, exported from Confluence
-docs/screenshots/             35 screenshots in 7 folders, numbered in build order
+docs/screenshots/             37 screenshots in 8 folders, numbered in build order
 jira/secops_work_items.csv    the 24 work items imported into SECOPS
 jira/jql_filters.md           the 6 saved filters and other JQL used
 jsm/help_desk_config.md       request types, SLAs, queues, automation, change workflow
+scripts/drift_check/          Python drift check, permission key map, unit tests and fixtures
 ```
