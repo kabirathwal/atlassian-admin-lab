@@ -1,5 +1,7 @@
 # Atlassian Cloud Admin Lab
 
+[![Unit tests](https://github.com/kabirathwal/atlassian-admin-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/kabirathwal/atlassian-admin-lab/actions/workflows/tests.yml)
+
 **Jira · Jira Service Management · Assets · Confluence** | Built by Kabir Athwal · ACA-900 Jira Essentials certification (2026) · Rovo Fundamentals certificate (2026)
 
 I administered the Atlassian Cloud site of a fictional 40-person healthcare clinic, from a Scrum space and JQL reporting to custom workflows, role-based permissions, work-item security, an ITSM help desk with incident, problem and change, and an Assets CMDB. Every configuration change is logged with a reason, a rollback and a test, and the October build was checked against Jira's audit log.
@@ -106,7 +108,7 @@ Problems I hit and how I handled them (each is in the log):
 
 - **41 checks:** every matrix row against its Jira permission keys (mapped in [`permission_keys.json`](scripts/drift_check/permission_keys.json)), no unexpected permission open to "Any logged in user" or anyone, and the members of the **Security team only** level.
 - **Exit code:** 0 when everything matches and 1 on any difference, so it can run on a schedule or in CI.
-- **Tests:** 5 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials.
+- **Tests:** 5 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials. GitHub Actions runs them on every push and pull request ([workflow](.github/workflows/tests.yml)).
 
 [Drift check run](docs/screenshots/8-drift-check/36-drift-check-run.png)
 
@@ -130,6 +132,7 @@ pytest -q               # offline unit tests
 
 ```
 README.md
+.github/workflows/tests.yml   CI: runs the drift check unit tests on every push and PR
 docs/admin-change-log.md      every change: reason, rollback, test; permission matrix
 docs/confluence/              postmortem and VPN runbook, exported from Confluence
 docs/screenshots/             37 screenshots in 8 folders, numbered in build order
