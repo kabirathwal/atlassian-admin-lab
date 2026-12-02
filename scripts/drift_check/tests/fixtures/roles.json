@@ -1,0 +1,38 @@
+[
+  {
+    "id": 10002,
+    "name": "Administrators"
+  },
+  {
+    "id": 10003,
+    "name": "atlassian-addons-project-access"
+  },
+  {
+    "id": 10015,
+    "name": "atlassian-member-role"
+  },
+  {
+    "id": 10004,
+    "name": "jira-guest-member"
+  },
+  {
+    "id": 10014,
+    "name": "Member"
+  },
+  {
+    "id": 10012,
+    "name": "Security Lead"
+  },
+  {
+    "id": 10010,
+    "name": "Service Desk Customers"
+  },
+  {
+    "id": 10011,
+    "name": "Service Desk Team"
+  },
+  {
+    "id": 10013,
+    "name": "Viewer"
+  }
+]

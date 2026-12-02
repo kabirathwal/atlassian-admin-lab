@@ -1,0 +1,22 @@
+{
+  "Browse Projects": ["BROWSE_PROJECTS"],
+  "View Read-Only Workflow": ["VIEW_READONLY_WORKFLOW"],
+  "Manage sprints": ["MANAGE_SPRINTS_PERMISSION"],
+  "View Development Tools": ["VIEW_DEV_TOOLS"],
+  "View aggregated data": ["VIEW_AGGREGATED_DATA"],
+  "Manage Versions (Releases)": ["MANAGE_VERSIONS"],
+  "Administer Projects": ["ADMINISTER_PROJECTS"],
+  "Manage Issue Layouts": ["EDIT_ISSUE_LAYOUT"],
+  "Edit Workflows": ["EDIT_WORKFLOW"],
+  "Create / Edit / Link": ["CREATE_ISSUES", "EDIT_ISSUES", "LINK_ISSUES"],
+  "Assign / Assignable User": ["ASSIGN_ISSUES", "ASSIGNABLE_USER"],
+  "Transition / Resolve / Close": ["TRANSITION_ISSUES", "RESOLVE_ISSUES", "CLOSE_ISSUES"],
+  "Schedule (due dates)": ["SCHEDULE_ISSUES"],
+  "Set Issue Security": ["SET_ISSUE_SECURITY"],
+  "Delete / Move / Archive / Restore archived / Modify Reporter": ["DELETE_ISSUES", "MOVE_ISSUES", "ARCHIVE_ISSUES", "UNARCHIVE_ISSUES", "MODIFY_REPORTER"],
+  "View Voters and Watchers": ["VIEW_VOTERS_AND_WATCHERS"],
+  "Manage Watchers": ["MANAGE_WATCHERS"],
+  "Add comments / Create attachments / Work on issues": ["ADD_COMMENTS", "CREATE_ATTACHMENTS", "WORK_ON_ISSUES"],
+  "Edit or delete own comments, attachments, worklogs": ["EDIT_OWN_COMMENTS", "DELETE_OWN_COMMENTS", "DELETE_OWN_ATTACHMENTS", "EDIT_OWN_WORKLOGS", "DELETE_OWN_WORKLOGS"],
+  "Edit or delete all comments, attachments, worklogs": ["EDIT_ALL_COMMENTS", "DELETE_ALL_COMMENTS", "DELETE_ALL_ATTACHMENTS", "EDIT_ALL_WORKLOGS", "DELETE_ALL_WORKLOGS"]
+}
