@@ -47,11 +47,13 @@ flowchart LR
   S --> D[Dashboard + 6 JQL filters]
   C[Confluence ITOPS<br/>runbook · postmortem · change log] -->|live Jira list| S
   C --- PR
+  DC[Python drift check] -->|REST API, read-only| PS
+  DC -->|reads matrix| CL
 ```
 
 ## Design decisions
 
-- **Permissions go to roles, not people.** One scheme can serve many spaces, and each space decides who fills each role, so access follows the job. "Any logged in user" was removed from every permission.
+- **Permissions go to roles, not people.** One scheme can serve many spaces, and each space decides who fills each role, so access follows the job. "Any logged in user" was removed from every permission shown in the scheme (see [Drift check](#drift-check-python) for 2 hidden ones).
 - **Copies, not edits, of shared defaults.** The SECOPS field scheme and permission scheme are copies of the defaults, so changing them can't affect any other space. One exception: the optional Vendor field (HELP-7) went into the help desk's shared default field scheme, since an optional field can't block a request. On a production site I'd copy the scheme first.
 - **Severity is required at Triage, not at create.** Reporters are never blocked from filing a bug; the security team must rate it before work starts.
 - **A security level instead of a separate space.** The secrets bug stays in the same board and reports for the security team, but doesn't exist for anyone else, including in search. That bug, SECOPS-11, is the service-account finding from my [Kubernetes AI Security Lab](https://github.com/kabirathwal/k8s-ai-security-lab).
@@ -111,7 +113,7 @@ Problems I hit and how I handled them (each is in the log):
 **Findings from the first run (Dec 1, 2026)**
 
 - **Open finding: Member can set issue security.** The live scheme grants Set Issue Security to Member, but the matrix and change log say only Administrators and Security Lead have it. A Member could set or change the security level on work items they can see. The site is now on the Free plan, where permission schemes are read-only, so this can't be fixed. The check stays red (1 difference, exit 1) instead of being marked as an exception. [Screenshot](docs/screenshots/8-drift-check/37-member-set-issue-security.png)
-- **Known exception: two hidden permissions.** The API shows View Projects and View Issues granted to Any logged in user. These are Atlassian-managed permissions (a planned replacement for Browse Projects) that don't appear in the scheme UI and can't be edited there. The check lists them as a known exception and fails if any other permission is opened up.
+- **Known exception: two hidden permissions.** The API shows View Projects and View Issues granted to "Any logged in user". These are Atlassian-managed permissions (a planned replacement for Browse Projects) that don't appear in the scheme UI and can't be edited there. The check lists them as a known exception and fails if any other permission is opened up.
 
 **Run it**
 
