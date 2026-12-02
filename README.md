@@ -109,6 +109,7 @@ Problems I hit and how I handled them (each is in the log):
 - **41 checks:** every matrix row against its Jira permission keys (mapped in [`permission_keys.json`](scripts/drift_check/permission_keys.json)), no unexpected permission open to "Any logged in user" or anyone, and the members of the **Security team only** level.
 - **Exit code:** 0 when everything matches and 1 on any difference, so it can run on a schedule or in CI.
 - **Tests:** 5 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials. GitHub Actions runs them on every push and pull request ([workflow](.github/workflows/tests.yml)).
+- **Not in CI:** the live drift check needs a Jira API token, and the lab site has moved to the Free plan and won't be kept running, so CI runs only the offline unit tests. On a production site it would run on a schedule, with the token stored as an encrypted repository secret.
 
 [Drift check run](docs/screenshots/8-drift-check/36-drift-check-run.png)
 
