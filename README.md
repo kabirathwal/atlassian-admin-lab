@@ -124,7 +124,7 @@ Problems I hit and how I handled them (each is in the log):
 ```
 cd scripts/drift_check
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # requirements.txt alone is enough to run the check
 cp .env.example .env    # add your site URL, email, API token and scheme IDs
 python check_config.py  # exit 0 = matches the docs, 1 = drift
 pytest -q               # offline unit tests
@@ -136,6 +136,7 @@ pytest -q               # offline unit tests
 README.md
 .github/workflows/tests.yml   CI: runs the drift check unit tests on every push and PR
 .github/workflows/audit.yml   CI: pip-audit of the drift check requirements on every push and PR, and weekly
+.github/dependabot.yml        weekly updates for the GitHub Actions, which are pinned to commit SHAs
 docs/admin-change-log.md      every change: reason, rollback, test; permission matrix
 docs/confluence/              postmortem and VPN runbook, exported from Confluence
 docs/screenshots/             37 screenshots in 8 folders, numbered in build order
