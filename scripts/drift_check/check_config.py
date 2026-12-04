@@ -17,9 +17,15 @@ HERE = Path(__file__).parent
 REPO_ROOT = HERE.parent.parent
 CHANGE_LOG = REPO_ROOT / "docs" / "admin-change-log.md"
 
-# Space roles defined in the matrix. System roles (e.g. atlassian-addons-project-access)
-# are managed by Atlassian and intentionally excluded from comparison.
+# Space roles defined in the matrix.
 ROLES = ["Administrators", "Security Lead", "Member", "Viewer"]
+
+# Atlassian-managed system roles, listed under the matrix in the change log. They are left
+# out of the comparison; any other holder (another role, a group, a user, the reporter,
+# an unresolvable role ID) is reported as drift.
+SYSTEM_ROLES = {"atlassian-addons-project-access", "atlassian-member-role", "jira-guest-member"}
+
+REQUIRED_ENV = ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "PERMISSION_SCHEME_ID", "SECURITY_SCHEME_ID")
 
 # Atlassian-managed permissions not shown in the scheme UI (planned Browse Projects
 # replacement, rollout paused). They carry an "Any logged in user" grant that can't be
@@ -48,6 +54,13 @@ def get(path: str, params: dict | None = None) -> dict | list:
     return response.json()
 
 
+def check_env() -> None:
+    """Exit with a clear message, instead of a KeyError traceback, if a setting is missing."""
+    missing = [name for name in REQUIRED_ENV if not os.environ.get(name)]
+    if missing:
+        sys.exit(f"Missing settings: {', '.join(missing)}. Copy .env.example to .env and fill it in.")
+
+
 def roles_by_id(roles_json: list[dict]) -> dict[str, str]:
     """Index project roles by ID.
 
@@ -59,28 +72,40 @@ def roles_by_id(roles_json: list[dict]) -> dict[str, str]:
     return {str(role["id"]): role["name"] for role in roles_json}
 
 
+def holder_label(holder: dict, role_names: dict[str, str]) -> str:
+    """Name a permission or security level holder for comparison and output.
+
+    Roles are named; anything else is labelled by type (and parameter, if any),
+    e.g. "group: jira-users" or "unknown role 10099", so it can never match a
+    matrix role and always shows up as a difference.
+    """
+    kind, param = holder["type"], holder.get("parameter")
+    if kind == "projectRole":
+        return role_names.get(str(param), f"unknown role {param}")
+    return f"{kind}: {param}" if param else kind
+
+
 def live_grants(
     scheme_json: dict, role_names: dict[str, str]
 ) -> tuple[dict[str, set[str]], list[str]]:
-    """Reduce a permission scheme to {permission key: role names} plus open grants.
+    """Reduce a permission scheme to {permission key: holders} plus open grants.
 
     Open grants (applicationRole = "Any logged in user", or anyone) are
     returned separately because they bypass role-based access entirely
     and are always a finding, regardless of what the matrix says.
+    Atlassian-managed system roles are dropped here (see SYSTEM_ROLES).
     """
     grants: dict[str, set[str]] = {}
     open_grants: list[str] = []
     for entry in scheme_json["permissions"]:
         key = entry["permission"]
         holder = entry["holder"]
-        if holder["type"] == "projectRole":
-            # An unresolvable ID is surfaced rather than skipped so it shows up as drift.
-            name = role_names.get(str(holder.get("parameter")), "unknown role")
-            grants.setdefault(key, set()).add(name)
-        elif holder["type"] in ("applicationRole", "anyone"):
+        if holder["type"] in ("applicationRole", "anyone"):
             open_grants.append(key)
-        # Other holder types (group, user, reporter, ...) are not part of this
-        # scheme's design; they are out of scope for the role comparison.
+            continue
+        label = holder_label(holder, role_names)
+        if label not in SYSTEM_ROLES:
+            grants.setdefault(key, set()).add(label)
     return grants, open_grants
 
 
@@ -92,16 +117,20 @@ def parse_matrix(markdown: str) -> dict[str, set[str]]:
     (e.g. "Jira admins only") expects no space role at all.
     """
     section = markdown.split("## Permission matrix", 1)[1]
+    # Stop at the next level-2 heading so a table added below the matrix isn't read as matrix rows.
+    section = section.split("\n## ", 1)[0]
     expected: dict[str, set[str]] = {}
     for line in section.splitlines():
         # Table rows only; skips prose, the header row and the |---| divider.
         if not line.startswith("| ") or line.startswith("| Permission"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        name, marks = cells[0], cells[1:5]
+        if len(cells) != len(ROLES) + 1:
+            raise ValueError(f"Matrix row should have {len(ROLES) + 1} cells, found {len(cells)}: {line}")
+        name, marks = cells[0], cells[1:]
         if name.startswith("**"):
             continue  # group headings such as **Space**
-        expected[name] = {role for role, mark in zip(ROLES, marks) if mark == "✓"}
+        expected[name] = {role for role, mark in zip(ROLES, marks, strict=True) if mark == "✓"}
     return expected
 
 
@@ -113,9 +142,11 @@ def compare_matrix(
     """Check every matrix row against the live grants for each of its permission keys.
 
     Matrix rows group related permissions under one name, so key_map expands
-    each row into Jira's permission keys. Permissions granted to a matrix role
-    but missing from the matrix are reported as warnings: undocumented access
-    is worth reviewing, but the matrix owner decides whether it belongs there.
+    each row into Jira's permission keys. Any holder that isn't a matrix role
+    (another role, a group, a user, the reporter) makes the row fail.
+    Permissions missing from the matrix are reported as warnings when only
+    matrix roles hold them (the matrix owner decides whether they belong there)
+    and as failures when anything else holds them.
     """
     results = []
     for row, want in matrix.items():
@@ -123,15 +154,17 @@ def compare_matrix(
             results.append((False, f"{row}: no entry in permission_keys.json"))
             continue
         for key in key_map[row]:
-            # Restrict to matrix roles so Atlassian-managed system roles don't cause false drift.
-            have = grants.get(key, set()) & set(ROLES)
+            have = grants.get(key, set())
             results.append((have == want, f"{row} [{key}]: expected {sorted(want)}, live {sorted(have)}"))
 
     documented = {key for keys in key_map.values() for key in keys}
-    for key in sorted(grants):
-        undocumented_roles = grants[key] & set(ROLES)
-        if key not in documented and undocumented_roles:
-            print(f"⚠️  Not in the matrix: {key} granted to {sorted(undocumented_roles)}")
+    for key in sorted(set(grants) - documented):
+        holders = grants[key]
+        others = holders - set(ROLES)
+        if others:
+            results.append((False, f"Not in the matrix: {key} granted to {sorted(holders)}"))
+        elif holders:
+            print(f"⚠️  Not in the matrix: {key} granted to {sorted(holders)}")
     return results
 
 
@@ -139,7 +172,8 @@ def check_level(levels_json: dict, members_json: dict, role_names: dict[str, str
     """Compare who can see the restricted security level with the documented roles.
 
     Any non-role holder (group, user, reporter, ...) is recorded by type so it
-    surfaces as drift: the design grants this level to roles only.
+    surfaces as drift: the design grants this level to roles only. System roles
+    are not excluded here: none of them should see this level.
     """
     level_name, want = EXPECTED_LEVEL
     level_ids = {str(level["id"]) for level in levels_json["levels"] if level["name"] == level_name}
@@ -150,11 +184,7 @@ def check_level(levels_json: dict, members_json: dict, role_names: dict[str, str
     for member in members_json["values"]:
         if str(member["issueSecurityLevelId"]) not in level_ids:
             continue
-        holder = member["holder"]
-        if holder["type"] == "projectRole":
-            have.add(role_names.get(str(holder.get("parameter")), "unknown role"))
-        else:
-            have.add(holder["type"])
+        have.add(holder_label(member["holder"], role_names))
     return (have == want, f'Security level "{level_name}": expected {sorted(want)}, live {sorted(have)}')
 
 
@@ -170,6 +200,7 @@ def report(results: list[tuple[bool, str]]) -> int:
 
 def main() -> None:
     load_dotenv(HERE / ".env")
+    check_env()
     role_names = roles_by_id(get("/rest/api/3/role"))
     scheme = get(
         f"/rest/api/3/permissionscheme/{os.environ['PERMISSION_SCHEME_ID']}",

@@ -20,7 +20,7 @@ I administered the Atlassian Cloud site of a fictional 40-person healthcare clin
 | Assets objects | 4 across 2 object types, linked by dependency references and to tickets |
 | Admin changes logged | 49, each with reason, rollback and test result |
 | Tests passed | 16 (see [How I verified it](#how-i-verified-it)) |
-| Automated checks | Python drift check: 41 checks of the live permission scheme and security level against the documented matrix, plus 5 unit tests |
+| Automated checks | Python drift check: 41 checks of the live permission scheme and security level against the documented matrix, plus 16 unit tests |
 
 ## What's configured
 
@@ -104,11 +104,11 @@ Problems I hit and how I handled them (each is in the log):
 
 ## Drift check (Python)
 
-[`scripts/drift_check/check_config.py`](scripts/drift_check/check_config.py) reads the live configuration through the Jira Cloud REST API (read-only) and compares it with the permission matrix in [docs/admin-change-log.md](docs/admin-change-log.md). It parses the matrix straight from the markdown, so the docs are the source of truth. If Jira or the docs change and the other isn't updated to match, the check shows a difference.
+[`scripts/drift_check/check_config.py`](scripts/drift_check/check_config.py) reads the live configuration through the Jira Cloud REST API (read-only) and compares it with the permission matrix in [docs/admin-change-log.md](docs/admin-change-log.md). It parses the matrix straight from the markdown, so the docs are the source of truth. If Jira or the docs change and the other isn't updated to match, the check shows a difference. Any holder other than the four space roles (another role, a group, a single user, the reporter, or a role ID it can't resolve) counts as a difference too. Only the three Atlassian system roles listed under the matrix are skipped.
 
 - **41 checks:** every matrix row against its Jira permission keys (mapped in [`permission_keys.json`](scripts/drift_check/permission_keys.json)), no unexpected permission open to "Any logged in user" or anyone, and the members of the **Security team only** level.
 - **Exit code:** 0 when everything matches and 1 on any difference, so it can run on a schedule or in CI.
-- **Tests:** 5 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials. GitHub Actions runs them on every push and pull request ([workflow](.github/workflows/tests.yml)).
+- **Tests:** 16 unit tests run against trimmed API responses in [`tests/fixtures/`](scripts/drift_check/tests/fixtures/) (IDs, names and permission keys only), so they need no site or credentials. They cover the matrix comparison (including grants to groups, users, the reporter and unknown roles), the security level, matrix parsing, and the exit code and error message of a full run with the API calls stubbed out. GitHub Actions runs them on every push and pull request ([workflow](.github/workflows/tests.yml)).
 - **Dependency audit:** `pip-audit` checks the drift check's dependencies against known security advisories on every push and pull request and once a week, and fails on any finding ([workflow](.github/workflows/audit.yml)).
 - **Not in CI:** the live drift check needs a Jira API token, and the lab site has moved to the Free plan and won't be kept running, so CI runs only the offline unit tests. On a production site it would run on a schedule, with the token stored as an encrypted repository secret.
 
