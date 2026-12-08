@@ -72,7 +72,7 @@ A review of the lab found gaps in change approval, Assets and Resolution. These 
 
 ## Permission matrix: KV SECOPS Permission Scheme
 
-✓ = granted to that space role. Every permission also keeps the system role atlassian-addons-project-access (for app integrations). Some permissions also keep the system role jira-guest-member (shown as Guest - Collaborator) for guest access. Most permissions also keep the system role atlassian-member-role (shown in the UI as a second Member). The drift check compares only the four space roles in this table. "Any logged in user" was removed from every permission shown in the scheme (2 hidden Atlassian-managed permissions still carry it; see the README's Drift check section).
+✓ = granted to that space role. Every permission also keeps the system role atlassian-addons-project-access (for app integrations). Some permissions also keep the system role jira-guest-member (shown as Guest - Collaborator) for guest access. Most permissions also keep the system role atlassian-member-role (shown in the UI as a second Member). The drift check skips only these three system roles: any other holder of a permission (another role, a group, a single user, the reporter) shows up as a difference. "Any logged in user" was removed from every permission shown in the scheme (2 hidden Atlassian-managed permissions still carry it; see the README's Drift check section).
 
 | Permission | Administrators | Security Lead | Member | Viewer |
 |---|---|---|---|---|
