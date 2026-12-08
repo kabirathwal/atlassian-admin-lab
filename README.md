@@ -121,9 +121,9 @@ Problems I hit and how I handled them (each is in the log):
 
 **Run it** (Python 3.10 or newer; the current `urllib3` requires it)
 
-```
+```bash
 cd scripts/drift_check
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate   # any Python 3.10+; macOS's built-in python3 is 3.9
 pip install -r requirements-dev.txt   # requirements.txt alone is enough to run the check
 cp .env.example .env    # add your site URL, email, API token and scheme IDs
 python check_config.py  # exit 0 = matches the docs, 1 = drift
