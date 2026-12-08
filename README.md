@@ -19,7 +19,7 @@ I administered the Atlassian Cloud site of a fictional 40-person healthcare clin
 | Request types | 7 custom, in 3 portal groups (the template's default General group is left as is), with priority-based SLAs on two calendars |
 | Assets objects | 4 across 2 object types, linked by dependency references and to tickets |
 | Admin changes logged | 49, each with reason, rollback and test result |
-| Tests passed | 16 (see [How I verified it](#how-i-verified-it)) |
+| Manual tests passed | 16 in Jira (see [How I verified it](#how-i-verified-it)) |
 | Automated checks | Python drift check: 41 checks of the live permission scheme and security level against the documented matrix, plus 16 unit tests |
 
 ## What's configured
